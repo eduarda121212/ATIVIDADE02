@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explorando Funções Hash em Node.js</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <h1>Criptografia com Hash: Teoria e Implementação</h1>
+      <p>Comparação de algoritmos e uso no ambiente Node.js</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Propósito da Atividade</h2>
+        <p>
+          Esta proposta visa apresentar os principais algoritmos de hash usados em segurança da informação.
+          Serão discutidos os mecanismos internos, aplicações práticas e níveis de segurança de cada um,
+          utilizando exemplos reais com <code>Node.js</code>.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Análise dos Algoritmos</h2>
+
+        <article>
+          <h3>MD5</h3>
+          <p>
+            <strong>Funcionamento:</strong> Opera com blocos de 512 bits e gera um hash de 128 bits.<br />
+            <strong>Confiabilidade:</strong> Obsoleto e vulnerável a colisões, não recomendado.
+          </p>
+        </article>
+
+        <article>
+          <h3>SHA-1</h3>
+          <p>
+            <strong>Funcionamento:</strong> Produz hashes de 160 bits com maior robustez que o MD5.<br />
+            <strong>Confiabilidade:</strong> Tornou-se inseguro após ataques práticos — deve ser evitado.
+          </p>
+        </article>
+
+        <article>
+          <h3>SHA-256 / SHA-512</h3>
+          <p>
+            <strong>Funcionamento:</strong> Parte da família SHA-2. Gera hashes maiores (256 e 512 bits), sendo mais seguros.<br />
+            <strong>Confiabilidade:</strong> Recomendados atualmente. Ampla utilização em blockchain e assinaturas digitais.
+          </p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Na Prática: Node.js com Crypto</h2>
+        <p>
+          Utilizamos o módulo <code>crypto</code> nativo do Node.js para gerar hashes e aplicar criptografia.
+          A seguir, exemplos com cada algoritmo discutido:
+        </p>
+
+        <article>
+          <h3>MD5</h3>
+          <pre><code class="language-javascript">
+const crypto = require('crypto');
+const hash = crypto.createHash('md5').update('Criptografia é fascinante.').digest('hex');
+console.log(hash);
+          </code></pre>
+        </article>
+
+        <article>
+          <h3>SHA-1</h3>
+          <pre><code class="language-javascript">
+const crypto = require('crypto');
+const hash = crypto.createHash('sha1').update('Segurança da informação é uma prioridade.').digest('hex');
+console.log(hash);
+          </code></pre>
+        </article>
+
+        <article>
+          <h3>SHA-256</h3>
+          <pre><code class="language-javascript">
+const crypto = require('crypto');
+const hash = crypto.createHash('sha256').update('Minha senha secreta 123').digest('hex');
+console.log(hash);
+          </code></pre>
+        </article>
+
+        <article>
+          <h3>SHA-512</h3>
+          <pre><code class="language-javascript">
+const crypto = require('crypto');
+const hash = crypto.createHash('sha512').update('Blockchain e criptomoedas usam algoritmos de hash robustos.').digest('hex');
+console.log(hash);
+          </code></pre>
+        </article>
+
+        <article>
+          <h3>AES-256-CBC (Criptografia Simétrica)</h3>
+          <pre><code class="language-javascript">
+          </code></pre>
+        </article>
+      </section>
+    </main>
+
+  </body>
+</html>
